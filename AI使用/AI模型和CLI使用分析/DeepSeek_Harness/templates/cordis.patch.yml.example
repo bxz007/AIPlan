@@ -1,0 +1,25 @@
+# DeepSeek Harness (dsh) 个人均衡覆盖配置样例
+# 建议放置路径：$DSH_HOME/cordis.patch.yml（Windows 通常位于 C:\Users\<你>\.dsh\cordis.patch.yml）
+# 注意：dsh 为快速演进的开源 Cordis 运行时，启用前请核对当前安装版本的官方插件名与 schema
+# 参考：https://github.com/deepseek-ai/deepseek-harness
+
+# 1. 安全与权限预设配置（均衡核心：默认工作区写沙箱 + 跨界人工审批）
+- name: "@deepseek-ai/dsh-permission-presets"
+  config:
+    presets:
+      read-only-audit:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      # 警告：仅限一次性隔离容器内手动切换，绝不要设为 defaultPreset！
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: workspace-write
+
+# 2. 按需挂载自定义本地审阅过的 Cordis 插件（路径在 Windows 下建议使用正斜杠）
+# - insert:
+#     - id: unity-precheck-panel
+#       name: "E:/AIProject/dsh-plugins/unity-precheck/src/index.ts"

@@ -1,0 +1,27 @@
+{
+  "windows-safety-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/pretool_guard.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "mechanical-stop-gate": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/stop_gate.ps1",
+        "timeout": 45
+      }
+    ]
+  }
+}

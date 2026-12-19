@@ -1,0 +1,66 @@
+# OpenAI Codex CLI ExecPolicy 均衡安全规则样例
+# 建议放置路径：~/.codex/rules/default.rules 或 <repo>/.codex/rules/default.rules
+# 校验命令：codex execpolicy check --pretty --rules ./default.rules -- git status
+
+# === L0: 只读观测与低风险检索（直接放行，消除审批疲劳） ===
+prefix_rule(
+    pattern = ["git", ["status", "diff", "log", "branch", "show"]],
+    decision = "allow",
+    justification = "只读 Git 状态查询无副作用，免确认放行"
+)
+
+prefix_rule(
+    pattern = ["rg"],
+    decision = "allow",
+    justification = "ripgrep 只读代码检索，省 Token 且安全"
+)
+
+prefix_rule(
+    pattern = ["fd"],
+    decision = "allow",
+    justification = "fd 只读文件搜索，安全放行"
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", ["view", "diff", "checks", "list"]],
+    decision = "allow",
+    justification = "只读查看 PR 与 CI 状态"
+)
+
+# === L2: 外部副作用、装包与远端写操作（必须弹窗人工审参数） ===
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "推送代码到远端前必须人工复核分支与提交内容"
+)
+
+prefix_rule(
+    pattern = [["npm", "pnpm", "yarn", "pip", "dotnet"], ["install", "add", "update"]],
+    decision = "prompt",
+    justification = "变更第三方依赖涉及供应链安全与锁文件修改，须人工确认"
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", ["create", "merge", "close"]],
+    decision = "prompt",
+    justification = "对外创建或合并 PR 须人工把关"
+)
+
+# === L3: 高危不可逆破坏指令（硬禁止） ===
+prefix_rule(
+    pattern = ["git", "push", "--force"],
+    decision = "forbidden",
+    justification = "禁止强推覆盖远端历史"
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "禁止硬重置以免丢失未提交改动"
+)
+
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "禁止递归强制删除"
+)

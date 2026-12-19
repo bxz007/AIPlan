@@ -1,0 +1,49 @@
+# OpenAI Codex CLI 推荐日常均衡配置样例
+# 建议路径（个人全局）：~/.codex/config.toml（Windows: C:\Users\<你>\.codex\config.toml）
+# 注意：模型代号随 OpenAI 发布演进，使用前请核对当前账户可用模型列表（https://developers.openai.com/codex/config-reference）
+
+# --- 1. 默认模型与推理档位 ---
+# model = "gpt-5.4"             # 请替换为你当前账号推荐的主力 Codex/GPT 模型代号
+model_reasoning_effort = "medium"
+
+# --- 2. 均衡安全基线（沙箱 + 按需审批） ---
+# 沙箱把写权限锁死在当前工作区且默认禁网；仅当越界操作时询问人工确认
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+# --- 3. 场景化 Profile（启动时用 codex --profile <name> 秒切） ---
+[profiles.dev]
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+model_reasoning_effort = "medium"
+
+[profiles.deep]
+# 架构设计、复杂并发/渲染排查、安全深审
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+model_reasoning_effort = "high"
+
+[profiles.review]
+# 陌生仓库调研、独立 Verifier Diff 审查（严格只读）
+sandbox_mode = "read-only"
+approval_policy = "on-request"
+model_reasoning_effort = "high"
+
+[profiles.fast]
+# 简单样板代码、批量重命名、轻量整理
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+model_reasoning_effort = "low"
+
+# --- 4. 全局高频只读 MCP（严控全局数量 <= 2，项目专用 MCP 请写到 <repo>/.codex/config.toml） ---
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+
+# --- 5. 已信任的本地项目声明（只有 trusted 仓库才会加载其 .codex/config.toml） ---
+# Windows 路径请使用双反斜杠或正斜杠，按你实际项目路径修改后取消注释：
+# [projects."E:/Projects/MyUnityGame"]
+# trust_level = "trusted"
+#
+# [projects."E:/Projects/MyWebApp"]
+# trust_level = "trusted"

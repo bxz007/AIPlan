@@ -1,0 +1,42 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "agentMode": "auto",
+  "enableTerminalSandbox": true,
+  "toolPermission": "proceed-in-sandbox",
+  "artifactReviewPolicy": "asks-for-review",
+  "notifications": true,
+  "verbosity": "medium",
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ],
+  "allowNonWorkspaceAccess": false,
+  "permissions": {
+    "allow": [
+      "command(regex:^git (status|diff|log|branch|show)( [^;|&`$]*)?$)",
+      "command(regex:^(rg|fd|sg) [^;|&`$]*$)",
+      "command(regex:^dotnet (build|test)( [^;|&`$]*)?$)",
+      "command(regex:^(npm|pnpm) run (lint|typecheck|test|build)( [^;|&`$]*)?$)",
+      "read_url(docs.unity3d.com)",
+      "read_url(learn.microsoft.com)",
+      "read_url(developer.mozilla.org)",
+      "read_url(antigravity.google)",
+      "execute_url(localhost:3000)",
+      "execute_url(localhost:5173)",
+      "mcp(context7/*)"
+    ],
+    "ask": [
+      "command(regex:^git push.*)",
+      "command(regex:^(npm|pnpm|yarn|pip|dotnet) (install|add|update).*)",
+      "mcp(github/*)"
+    ],
+    "deny": [
+      "command(regex:.*(rm -rf|Remove-Item.*-Recurse|git push.*--force|git reset --hard|git clean -fdx).*)",
+      "command(regex:.*(Invoke-Expression|\\biex\\b|curl.*\\|.*sh).*)",
+      "read_file(/Users/YOUR_USERNAME/.ssh)",
+      "read_file(/Users/YOUR_USERNAME/.aws)",
+      "read_file(/Users/YOUR_USERNAME/.git-credentials)"
+    ]
+  }
+}
