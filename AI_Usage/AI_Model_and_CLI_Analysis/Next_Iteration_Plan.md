@@ -85,7 +85,7 @@ flowchart LR
 过 4–6 周当你需要跟进最新 AI 进展并迭代本仓库时，**无需从头解释需求**——直接在本工作区打开你正在用的 AI CLI，粘贴以下 Prompt 即可进入标准化迭代流程：
 
 ```markdown
-/plan 请按照本目录 `Next_Iteration_Plan.md` 的周期巡检 SOP，对 `e:\AIProject\AIPlan\AI使用\AI模型和CLI使用分析` 执行一次增量技术雷达核验与迭代规划：
+/plan 请按照本目录 `Next_Iteration_Plan.md` 的周期巡检 SOP，对 `e:\AIProject\AIPlan\AI_Usage\AI_Model_and_CLI_Analysis` 执行一次增量技术雷达核验与迭代规划：
 
 1. **一手情报核验**：联网核查自上次基线日期（见 Next_Iteration_Plan.md 顶部日期）以来，以下对象的官方最新变更：
    - OpenAI Codex CLI（模型、config.toml、Permission Profiles、ExecPolicy、Hooks）
